@@ -17,6 +17,7 @@ Create a `.env` file in the project root with:
 |----------|----------|------------|-------------|
 | `REACT_APP_GEMINI_API_KEY` | Yes | Frontend (baked in at build) | Google Gemini API key. Get one at [Google AI Studio](https://aistudio.google.com/apikey). |
 | `REACT_APP_MONGODB_URI` | Yes | Backend | MongoDB Atlas connection string. Format: `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/` |
+| `YOUTUBE_API_KEY` | For YouTube tab | Backend | YouTube Data API v3 key. Enable [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and create a key in [Credentials](https://console.cloud.google.com/apis/credentials). |
 | `REACT_APP_API_URL` | Production only | Frontend (baked in at build) | Full URL of the backend, e.g. `https://your-backend.onrender.com`. Leave blank for local dev (proxy handles it). |
 
 The backend also accepts `MONGODB_URI` or `REACT_APP_MONGO_URI` as the MongoDB connection string if you prefer those names.
@@ -26,8 +27,19 @@ The backend also accepts `MONGODB_URI` or `REACT_APP_MONGO_URI` as the MongoDB c
 ```
 REACT_APP_GEMINI_API_KEY=AIzaSy...
 REACT_APP_MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/
+YOUTUBE_API_KEY=your_youtube_data_api_key
 # REACT_APP_API_URL not needed locally — the dev server proxies /api to localhost:3001
 ```
+
+### Populating `public/veritasium-channel.json` (10 videos from @veritasium)
+
+With the server running and `YOUTUBE_API_KEY` set, run from the project root:
+
+```bash
+node scripts/download-veritasium.js
+```
+
+This writes the channel JSON to `public/veritasium-channel.json`.
 
 ## MongoDB Setup
 

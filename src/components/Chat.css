@@ -573,6 +573,24 @@
   padding: 0;
 }
 
+.generate-image-btn {
+  align-self: center;
+  padding: 0.5rem 1rem;
+  background: rgba(99, 102, 241, 0.8);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.generate-image-btn:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 1);
+}
+.generate-image-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .chat-input-row {
   display: flex;
   gap: 0.65rem;
